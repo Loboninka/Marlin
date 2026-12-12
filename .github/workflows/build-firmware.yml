@@ -1,0 +1,30 @@
+name: Build Ender 3 Firmware
+
+on:
+  push:
+    branches: [ bugfix-2.1.x ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install -U platformio
+
+      - name: Build STM32G0B1RE_btt
+        run: pio run -e STM32G0B1RE_btt
+
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-ender3-skr-mini-e3-v3
+          path: .pio/build/STM32G0B1RE_btt/firmware.bin
